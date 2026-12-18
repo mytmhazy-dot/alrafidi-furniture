@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}شركة الرافدين للمفروشات | جلسات عربية ومفروشات عراقية{% endblock %}</title>
+<meta name="description" content="{% block description %}شركة الرافدين للمفروشات: جلسات عربية ومنادر ومراتب ومخدات وأقمشة، مع التوصيل إلى جميع محافظات العراق.{% endblock %}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{{ site_url }}{{ request.path }}">
+<meta property="og:site_name" content="{{ site_name }}"><meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title()|striptags }}"><meta property="og:description" content="مفروشات وجلسات عربية عراقية مع التوصيل لجميع المحافظات.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f36b16">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"شركة الرافدين للمفروشات","alternateName":"Al-Rafidi Furniture","telephone":"+9647766271230","description":"متجر عراقي للمفروشات والجلسات العربية والمنادر والمراتب والمخدات والأقمشة. التوصيل إلى جميع محافظات العراق.","url":"{{ site_url }}"}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="mark">ر</span><span>الرافدين <small>للمفروشات</small></span></a><nav><a href="/">الرئيسية</a><a href="/#products">المنتجات</a><a href="https://wa.me/9647766271230">تواصل معنا</a></nav></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer><b>شركة الرافدين للمفروشات</b><p>توصيل إلى جميع محافظات العراق</p><a href="https://wa.me/9647766271230">واتساب: 07766271230</a><p>© {{site_name}}</p></footer>
+<a class="wa" href="https://wa.me/9647766271230" aria-label="واتساب">واتساب</a>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/service-worker.js').catch(()=>{});}</script>
+</body></html>

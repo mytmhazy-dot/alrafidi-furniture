@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{item.name}} | شركة الرافدين للمفروشات{% endblock %}
+{% block description %}{{item.description or item.name}} - {{item.category}} من شركة الرافدين للمفروشات، التوصيل إلى جميع محافظات العراق.{% endblock %}
+{% block content %}
+<nav class="crumb"><a href="/">الرئيسية</a> / {{item.category}}</nav>
+<article class="detail">{% if item.image %}<img src="{{item.image}}" alt="{{item.name}}">{% else %}<div class="placeholder">الرافدين</div>{% endif %}<div><small>{{item.category}}</small><h1>{{item.name}}</h1><p>{{item.description}}</p><h2>{{item.price or "السعر عند التواصل"}}</h2>
+<form method="post" action="/order" class="order"><input type="hidden" name="product" value="{{item.name}}"><input name="customer" placeholder="الاسم" required><input name="phone" placeholder="رقم الهاتف" required><textarea name="details" placeholder="المقاسات أو تفاصيل الطلب"></textarea><button class="btn">إرسال الطلب</button></form>
+<a class="textlink" href="https://wa.me/9647766271230?text={{('أرغب بالاستفسار عن '+item.name)|urlencode}}">أو اطلب عبر واتساب</a></div></article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{item.name|tojson}},"description":{{(item.description or item.name)|tojson}},"category":{{(item.category or '')|tojson}},"brand":{"@type":"Brand","name":"Al-Rafidi Furniture"}}</script>
+{% endblock %}

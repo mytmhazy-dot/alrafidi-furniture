@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="adminhead"><h1>لوحة إدارة المتجر</h1><a href="/admin/logout">تسجيل الخروج</a></div>
+<section class="adminbox"><h2>إضافة منتج / تعديل منتج</h2><form method="post" action="/admin/product/save" class="adminform">
+<input name="id" placeholder="رقم المنتج للتعديل (اتركه فارغاً للإضافة)"><input name="name" placeholder="اسم المنتج" required><input name="category" placeholder="القسم"><input name="price" placeholder="السعر أو حسب التفصيل"><input name="image" placeholder="رابط صورة المنتج"><textarea name="description" placeholder="وصف المنتج والمقاسات"></textarea><label><input type="checkbox" name="active" checked> منتج ظاهر للزوار</label><button class="btn">حفظ المنتج</button></form></section>
+<section class="adminbox"><h2>المنتجات</h2>{% for p in products %}<p>#{{p.id}} — {{p.name}} — {{p.price}} {% if not p.active %}(مخفي){% endif %}<form method="post" action="/admin/product/delete/{{p.id}}" class="inline"><button class="danger">حذف</button></form></p>{% endfor %}</section>
+<section class="adminbox"><h2>الطلبات</h2>{% for o in orders %}<div class="orderrow"><b>#{{o.id}} {{o.product}}</b><p>{{o.customer}} — {{o.phone}} — {{o.details}}</p><form method="post" action="/admin/order/status/{{o.id}}"><select name="status"><option>{{o.status}}</option><option>قيد المتابعة</option><option>تم التأكيد</option><option>تم التسليم</option><option>ملغي</option></select><button>تحديث الحالة</button></form></div>{% else %}<p>لا توجد طلبات بعد.</p>{% endfor %}</section>
+{% endblock %}
